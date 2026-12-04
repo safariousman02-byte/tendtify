@@ -31,19 +31,22 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <p className="mb-4 text-xs uppercase tracking-[0.25em] text-cocoa/60">
-            New season · SS25
+            THE TENDTIFY EDIT
           </p>
 
+          {/* 2. Headline */}
           <h1 className="font-serif text-5xl leading-[1.05] text-cocoa sm:text-6xl md:text-7xl">
-            Elegance, <br />
-            <span className="italic text-vermilion">softly</span> worn.
+            The <span className="italic text-vermilion">modern</span> <br />
+            standard.
           </h1>
 
+          {/* 3. Subtext */}
           <p className="mt-6 max-w-md text-base text-cocoa/70">
-            Timeless pieces for the modern wardrobe — thoughtfully curated,
-            effortlessly yours.
+            Timeless pieces for him and her. From statement outerwear to
+            everyday essentials, find everything you need to complete your look.
           </p>
 
+          {/* 4. Buttons (Optional: changed labels slightly) */}
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="/shop"
@@ -55,7 +58,7 @@ export default function Hero() {
               href="/about"
               className="rounded-full border border-cocoa/30 px-7 py-3 text-sm font-medium text-cocoa transition hover:bg-white/40"
             >
-              Our story
+              Explore new arrivals
             </a>
           </div>
         </motion.div>

@@ -17,7 +17,7 @@ export default function LogoStrip({ variant = "text" }: { variant?: Variant }) {
     <section className="bg-seashell">
       <div className="mx-auto max-w-6xl px-4 py-10">
         <p className="mb-6 text-center text-[11px] uppercase tracking-[0.3em] text-cocoa/50">
-          As seen in — {variant}
+          As seen in
         </p>
 
         {variant === "text" ? (
