@@ -1,75 +1,37 @@
-# React + TypeScript + Vite
+# Tendtify — Luxury Fashion E-Commerce
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A high-end, responsive landing page for the modern fashion brand **Tendtify**. Built with a focus on glassmorphism, warm editorial typography, and a premium user experience.
 
-Currently, two official plugins are available:
+![Tendtify Preview](/public/tendtify.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Tech Stack
 
-## React Compiler
+- **Framework:** React 18 + Vite
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS (v3)
+- **Animations:** Framer Motion (entrance effects) + Custom CSS (slow moving gradients)
+- **Icons:** Lucide React & Custom SVGs
+- **API:** [DummyJSON](https://dummyjson.com/products) (for real-time product data)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features Built So Far
 
-## Expanding the ESLint configuration
+- **Design System:** Global tokens (colors, fonts, gradients) mapped in `tailwind.config.cjs`.
+- **Glassmorphism UI:** Frosted pill navbar, product cards, and newsletter box.
+- **Hero Section:** Big serif typography with a slow-moving gradient background.
+- **Dynamic Data:** Real fashion categories and top-rated products fetched from the API, complete with loading skeletons and error handling.
+- **Fault-Tolerant:** Every section is wrapped in a custom `<ErrorBoundary />` so one crash doesn't break the whole page.
+- **Responsive:** Fully fluid layout (mobile, tablet, desktop).
+- **Accessibility:** Respects `prefers-reduced-motion` for animations.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📂 Folder Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+  api/          # Fetch logic (products.ts)
+  assets/       # Images and fonts
+  components/   # Reusable UI (ProductCard, GlassCard, ErrorBoundary, Logo)
+  hooks/        # Custom hooks (useProducts.ts)
+  pages/        # Page views (Home.tsx)
+  sections/     # Independent page sections (Hero, Navbar, Footer, etc.)
+  styles/       # Global Tailwind CSS
 ```

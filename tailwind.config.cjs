@@ -1,23 +1,22 @@
 /** @type {import('tailwindcss').Config} */
-export default {
-  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+module.exports = {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        vermilion: "#FF521C",
-        peach: "#FFAB76",
-        seashell: "#FFF4E2",
-        cocoa: "#5D4037",
-        lilac: "#EFC9FF",
+        vermilion: "#6061B6",
+        peach: "#B8A0D6",
+        seashell: "#FDF8E3",
+        cocoa: "#000B3A",
+        lilac: "#B8A0D6",
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', "serif"],
         sans: ["Inter", "system-ui", "sans-serif"],
       },
       backgroundImage: {
-        // slow-moving gradient preset (used later in Hero/Newsletter)
         "lux-gradient":
-          "linear-gradient(120deg, #FF521C 0%, #FFAB76 25%, #EFC9FF 50%, #FFF4E2 75%, #FF521C 100%)",
+          "linear-gradient(120deg, #000B3A 0%, #6061B6 25%, #B8A0D6 50%, #FDF8E3 75%, #000B3A 100%)",
       },
       keyframes: {
         "gradient-pan": {
