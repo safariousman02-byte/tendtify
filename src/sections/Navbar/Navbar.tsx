@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "../../components/Logo";
+import { User } from "lucide-react";
 
 // Links are placeholders — Shop/Product/Cart pages come later
 const NAV_LINKS = [
@@ -51,6 +52,15 @@ export default function Navbar() {
             Shop now
           </a>
 
+          {/* NEW Profile Icon */}
+          <button
+            aria-label="Profile"
+            className="hidden items-center justify-center rounded-full border border-white/40 bg-white/35 p-2 text-cocoa shadow-sm backdrop-blur-xl transition hover:bg-white/50 md:flex"
+          >
+            <User size={18} />
+          </button>
+
+          {/* Mobile toggle button */}
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
