@@ -4,6 +4,7 @@ import Hero from "../sections/Hero";
 import LogoStrip from "../sections/LogoStrip";
 import Categories from "../sections/Categories";
 import FeaturedProducts from "../sections/FeaturedProducts";
+import PromoBanner from "../sections/PromoBanner";
 
 export default function Home() {
   return (
@@ -24,6 +25,9 @@ export default function Home() {
         </ErrorBoundary>
         <ErrorBoundary>
           <FeaturedProducts />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <PromoBanner />
         </ErrorBoundary>
       </main>
     </>
