@@ -6,6 +6,8 @@ import Categories from "../sections/Categories";
 import FeaturedProducts from "../sections/FeaturedProducts";
 import PromoBanner from "../sections/PromoBanner";
 import WhyUs from "../sections/WhyUs";
+import Testimonials from "../sections/Testimonials";
+import Newsletter from "../sections/Newsletter";
 
 export default function Home() {
   return (
@@ -32,6 +34,12 @@ export default function Home() {
         </ErrorBoundary>
         <ErrorBoundary>
           <WhyUs />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Testimonials />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Newsletter />
         </ErrorBoundary>
       </main>
     </>
