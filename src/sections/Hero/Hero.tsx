@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 // Placeholder hero image — swap this single line when you give me the real one
 const HERO_IMAGE =
-  "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp";
+  "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/3.webp";
 
 export default function Hero() {
   return (
