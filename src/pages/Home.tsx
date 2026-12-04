@@ -8,6 +8,7 @@ import PromoBanner from "../sections/PromoBanner";
 import WhyUs from "../sections/WhyUs";
 import Testimonials from "../sections/Testimonials";
 import Newsletter from "../sections/Newsletter";
+import Footer from "../sections/Footer";
 
 export default function Home() {
   return (
@@ -42,6 +43,10 @@ export default function Home() {
           <Newsletter />
         </ErrorBoundary>
       </main>
+
+      <ErrorBoundary>
+        <Footer />
+      </ErrorBoundary>
     </>
   );
 }
