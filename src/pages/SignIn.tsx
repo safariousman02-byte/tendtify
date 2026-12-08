@@ -1,3 +1,11 @@
+// src/pages/SignIn.tsx
+import AuthLayout from "../layouts/AuthLayout"
+import SignInForm from '../features/auth/components/SignInForm';
+
 export default function SignIn() {
-  return <div className="p-20 text-center font-serif text-3xl">Sign In Page (Coming Soon)</div>;
+  return (
+    <AuthLayout>
+      <SignInForm />
+    </AuthLayout>
+  );
 }

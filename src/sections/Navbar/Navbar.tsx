@@ -61,13 +61,15 @@ export default function Navbar() {
             <User size={18} />
           </button>
 
-          {/* Mobile toggle button */}<Link
-  to="/signin"
-  aria-label="Profile"
-  className="hidden items-center justify-center rounded-full border border-white/40 bg-white/35 p-2 text-cocoa shadow-sm backdrop-blur-xl transition hover:bg-white/50 md:flex"
->
-  <User size={18} />
-</Link>
+          {/* Mobile toggle button */}
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="rounded-full p-2 text-cocoa transition hover:bg-white/40 md:hidden"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </nav>
 
