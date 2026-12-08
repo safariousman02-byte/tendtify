@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "../../components/Logo";
 import { User } from "lucide-react";
+import { Link } from 'react-router-dom';
 
 // Links are placeholders — Shop/Product/Cart pages come later
 const NAV_LINKS = [
@@ -60,15 +61,13 @@ export default function Navbar() {
             <User size={18} />
           </button>
 
-          {/* Mobile toggle button */}
-          <button
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="rounded-full p-2 text-cocoa transition hover:bg-white/40 md:hidden"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          {/* Mobile toggle button */}<Link
+  to="/signin"
+  aria-label="Profile"
+  className="hidden items-center justify-center rounded-full border border-white/40 bg-white/35 p-2 text-cocoa shadow-sm backdrop-blur-xl transition hover:bg-white/50 md:flex"
+>
+  <User size={18} />
+</Link>
         </div>
       </nav>
 
