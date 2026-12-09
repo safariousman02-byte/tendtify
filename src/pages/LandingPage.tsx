@@ -11,6 +11,7 @@ import Footer from '../sections/Footer';
 import HowItWorks from '../sections/HowItWorks';
 import FAQ from '../sections/FAQ';
 import Showcase from '../sections/Showcase';
+import FinalCTA from '../sections/FinalCTA';
 
 export default function Home() {
   return (
@@ -22,18 +23,15 @@ export default function Home() {
       <main>
         <ErrorBoundary><Hero /></ErrorBoundary>
         <ErrorBoundary><LogoStrip /></ErrorBoundary>
+        <ErrorBoundary><BrandPromise /></ErrorBoundary>
         <ErrorBoundary><Showcase /></ErrorBoundary>
         <ErrorBoundary><HowItWorks /></ErrorBoundary>
-        <ErrorBoundary><BrandPromise /></ErrorBoundary>
-        
-        {/* NEW SECTION */}
-        <ErrorBoundary><BrandPromise /></ErrorBoundary>
-
         <ErrorBoundary><PromoBanner /></ErrorBoundary>
         <ErrorBoundary><WhyUs /></ErrorBoundary>
-         <ErrorBoundary><FAQ /></ErrorBoundary>
+        <ErrorBoundary><FAQ /></ErrorBoundary>
         <ErrorBoundary><Testimonials /></ErrorBoundary>
         <ErrorBoundary><Newsletter /></ErrorBoundary>
+        <ErrorBoundary><FinalCTA /></ErrorBoundary>
       </main>
 
       <ErrorBoundary>
