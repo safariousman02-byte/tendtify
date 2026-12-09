@@ -104,6 +104,13 @@ export default function SignUpForm() {
         Don't have an account? <a href="/signup" className="font-medium text-white hover:underline">Sign up</a>
       </div>
 
+            {/* "OR" Divider */}
+      <div className="my-2 flex items-center gap-3">
+        <div className="h-px flex-1 bg-white/20"></div>
+        <span className="text-xs text-white/60">or</span>
+        <div className="h-px flex-1 bg-white/20"></div>
+      </div>
+
       {/* Social Logins */}
       <div className="mt-2 flex flex-col gap-2">
         <button
