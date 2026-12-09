@@ -49,7 +49,8 @@ export default function Showcase() {
   const handlePrev = () => setIndex((prev) => (prev - 1 + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length);
 
   return (
-    <motion.section 
+    <motion.section
+      id="showcase" animate={{ backgroundColor: currentItem.bgColor }}
       animate={{ backgroundColor: currentItem.bgColor }}
       transition={{ duration: 0.8, ease: "easeInOut" }}
       className="relative overflow-hidden py-24 min-h-[700px] flex items-center"

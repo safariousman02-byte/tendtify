@@ -113,7 +113,7 @@ export default function Footer() {
   return (
     // ADDED: mx-auto max-w-[90rem] rounded-3xl border-4 border-seashell mb-8
     // This creates a bordered card effect with space below it
-    <footer className="mx-auto mb-8 max-w-[90rem] rounded-3xl border-4 border-seashell bg-cocoa text-seashell shadow-2xl">
+    <footer id="contact" className="mx-auto mb-8 max-w-[90rem] rounded-3xl border-4 border-seashell bg-cocoa text-seashell shadow-2xl">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-12 md:grid-cols-4">
           {/* Brand Column */}

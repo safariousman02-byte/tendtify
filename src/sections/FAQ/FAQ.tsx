@@ -30,7 +30,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="bg-seashell py-24">
+    <section id="faq" className="bg-seashell py-24">
       <div className="mx-auto max-w-3xl px-4">
         
         <div className="mb-12 text-center">

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 export default function BrandPromise() {
   return (
-    <section className="bg-seashell py-24">
+    <section id="promise" className="bg-seashell py-24">
       <div className="mx-auto max-w-4xl px-4 text-center">
         
         <motion.div

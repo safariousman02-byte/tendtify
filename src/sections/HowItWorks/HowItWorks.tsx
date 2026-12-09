@@ -22,7 +22,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="bg-seashell py-24">
+    <section id="how-it-works" className="bg-seashell py-24">
       <div className="mx-auto max-w-6xl px-4">
         
         <div className="mb-16 text-center">
