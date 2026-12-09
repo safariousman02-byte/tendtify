@@ -1,14 +1,16 @@
-import ErrorBoundary from "../components/ErrorBoundary";
-import Navbar from "../sections/Navbar";
-import Hero from "../sections/Hero";
-import LogoStrip from "../sections/LogoStrip";
-import Categories from "../sections/Categories";
-import FeaturedProducts from "../sections/FeaturedProducts";
-import PromoBanner from "../sections/PromoBanner";
-import WhyUs from "../sections/WhyUs";
-import Testimonials from "../sections/Testimonials";
-import Newsletter from "../sections/Newsletter";
-import Footer from "../sections/Footer";
+import ErrorBoundary from '../components/ErrorBoundary';
+import Navbar from '../sections/Navbar';
+import Hero from '../sections/Hero';
+import LogoStrip from '../sections/LogoStrip';
+import BrandPromise from '../sections/BrandPromise'; // <-- NEW IMPORT
+import PromoBanner from '../sections/PromoBanner';
+import WhyUs from '../sections/WhyUs';
+import Testimonials from '../sections/Testimonials';
+import Newsletter from '../sections/Newsletter';
+import Footer from '../sections/Footer';
+import HowItWorks from '../sections/HowItWorks';
+import FAQ from '../sections/FAQ';
+import Showcase from '../sections/Showcase';
 
 export default function Home() {
   return (
@@ -18,30 +20,20 @@ export default function Home() {
       </ErrorBoundary>
 
       <main>
-        <ErrorBoundary>
-          <Hero />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <LogoStrip />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <Categories />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <FeaturedProducts />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <PromoBanner />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <WhyUs />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <Testimonials />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <Newsletter />
-        </ErrorBoundary>
+        <ErrorBoundary><Hero /></ErrorBoundary>
+        <ErrorBoundary><LogoStrip /></ErrorBoundary>
+        <ErrorBoundary><Showcase /></ErrorBoundary>
+        <ErrorBoundary><HowItWorks /></ErrorBoundary>
+        <ErrorBoundary><BrandPromise /></ErrorBoundary>
+        
+        {/* NEW SECTION */}
+        <ErrorBoundary><BrandPromise /></ErrorBoundary>
+
+        <ErrorBoundary><PromoBanner /></ErrorBoundary>
+        <ErrorBoundary><WhyUs /></ErrorBoundary>
+         <ErrorBoundary><FAQ /></ErrorBoundary>
+        <ErrorBoundary><Testimonials /></ErrorBoundary>
+        <ErrorBoundary><Newsletter /></ErrorBoundary>
       </main>
 
       <ErrorBoundary>
