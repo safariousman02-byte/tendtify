@@ -50,11 +50,10 @@ export default function Showcase() {
 
   return (
     <motion.section
-      id="showcase" animate={{ backgroundColor: currentItem.bgColor }}
+      id="showcase" 
       animate={{ backgroundColor: currentItem.bgColor }}
       transition={{ duration: 0.8, ease: "easeInOut" }}
-      className="relative overflow-hidden py-24 min-h-[700px] flex items-center"
-    >
+      className="relative overflow-hidden py-24 min-h-[700px] flex items-center">
       <div className="mx-auto w-full max-w-6xl px-4">
         
         <div className="grid md:grid-cols-2 gap-12 items-center">
