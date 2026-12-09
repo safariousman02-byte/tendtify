@@ -1,44 +1,55 @@
 // src/layouts/AuthLayout.tsx
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import Logo from '../components/Logo';
+
+const AUTH_IMAGE = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=2000&auto=format&fit=crop';
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
-      {/* Moving Background Gradient */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-lux-gradient bg-[length:200%_200%] animate-gradient-pan opacity-30"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-seashell/60"
-      />
-
-      {/* Glass Card Container */}
-      <div className="w-full max-w-md rounded-[2.5rem] border border-white/40 bg-white/35 p-8 shadow-lg backdrop-blur-xl sm:p-10">
+    // The outer div has a little padding and a cream background to create the "framed" look
+    <div className="min-h-screen bg-seashell p-2 sm:p-4">
+      
+      {/* The inner container has rounded corners and the image */}
+      <div className="relative flex min-h-[calc(100vh-1rem)] sm:min-h-[calc(100vh-2rem)] w-full overflow-hidden rounded-[2rem] shadow-2xl">
         
-        {/* Header */}
-        <div className="mb-8 flex flex-col items-center text-center">
-          <Link to="/" className="mb-6 inline-block transition hover:opacity-80">
-            <Logo />
-          </Link>
-          <h1 className="font-serif text-3xl text-cocoa">Welcome back</h1>
-          <p className="mt-2 text-sm text-cocoa/70">
-            Sign in to continue to your account.
-          </p>
-        </div>
+        {/* 1. The Full Background Image */}
+        <img 
+          src={AUTH_IMAGE} 
+          alt="Fashion" 
+          className="absolute inset-0 h-full w-full object-cover object-top" 
+        />
+        
+        {/* 2. The Gradient Overlay (Dark on left, transparent on right) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
 
-        {/* Form Content */}
-        {children}
+        {/* 3. Content Container */}
+        <div className="relative z-10 flex w-full flex-col justify-between p-6 sm:p-12 lg:flex-row lg:p-16">
+          
+          {/* LEFT SIDE: Branding & Text */}
+          <div className="flex w-full flex-col justify-between lg:w-1/2">
+            <Link to="/" className="inline-block transition hover:opacity-80">
+              <span className="font-serif text-2xl font-semibold tracking-tight text-white">
+                Tendtify
+              </span>
+            </Link>
+            
+            <div className="mt-20 lg:mt-0 lg:mb-12">
+              <h2 className="font-serif text-5xl leading-tight text-white mb-4 sm:text-6xl">
+                Join the world <br/> of <span className="italic text-peach">Tendtify</span>
+              </h2>
+              <p className="max-w-md text-sm text-white/80 sm:text-base">
+                Curated collections, tailored for the modern lifestyle.
+              </p>
+            </div>
+          </div>
 
-        {/* Footer Link */}
-        <div className="mt-8 text-center text-sm text-cocoa/70">
-          Don't have an account?{' '}
-          <Link to="/signup" className="font-medium text-cocoa underline-offset-4 hover:underline">
-            Sign up
-          </Link>
+          {/* RIGHT SIDE: The Glass Form */}
+          <div className="mt-12 flex w-full items-center justify-center lg:mt-0 lg:w-1/2 lg:justify-end">
+            <div className="w-full max-w-md rounded-3xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+              {children}
+            </div>
+          </div>
+
         </div>
       </div>
     </div>

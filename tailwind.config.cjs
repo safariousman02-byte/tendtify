@@ -2,13 +2,12 @@
 module.exports = {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {
-      colors: {
-        vermilion: "#6061B6",
-        peach: "#B8A0D6",
-        seashell: "#FDF8E3",
-        cocoa: "#000B3A",
-        lilac: "#B8A0D6",
+    extend: {      colors: {
+        vermilion: '#A65400',
+        peach: '#DFA100',
+        seashell: '#F5E6A8',
+        cocoa: '#3E1E00',
+        lilac: '#DFA100', 
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', "serif"],
