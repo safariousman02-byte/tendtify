@@ -6,10 +6,7 @@ const AUTH_IMAGE = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    // The outer div has a little padding and a cream background to create the "framed" look
     <div className="min-h-screen bg-seashell p-2 sm:p-4">
-      
-      {/* The inner container has rounded corners and the image */}
       <div className="relative flex min-h-[calc(100vh-1rem)] sm:min-h-[calc(100vh-2rem)] w-full overflow-hidden rounded-[2rem] shadow-2xl">
         
         {/* 1. The Full Background Image */}
@@ -19,10 +16,17 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           className="absolute inset-0 h-full w-full object-cover object-top" 
         />
         
-        {/* 2. The Gradient Overlay (Dark on left, transparent on right) */}
+        {/* 2. The Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
 
-        {/* 3. Content Container */}
+        {/* 3. Help • EN (Now in the top right corner) */}
+        <div className="absolute top-6 right-8 z-20 flex gap-2 text-sm font-medium text-white/90">
+          <a href="#" className="hover:text-white hover:underline">Help</a>
+          <span>•</span>
+          <a href="#" className="hover:text-white hover:underline">EN</a>
+        </div>
+
+        {/* 4. Content Container */}
         <div className="relative z-10 flex w-full flex-col justify-between p-6 sm:p-12 lg:flex-row lg:p-16">
           
           {/* LEFT SIDE: Branding & Text */}

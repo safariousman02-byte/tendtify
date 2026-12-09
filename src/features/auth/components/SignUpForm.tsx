@@ -25,7 +25,7 @@ export default function SignUpForm() {
           <label className="text-xs font-medium text-white/90">First Name</label>
           <input
             type="text"
-            placeholder="John"
+            placeholder="stephane"
             {...register('firstName')}
             className="rounded-lg border border-white/30 bg-white/20 px-3 py-2.5 text-sm text-white placeholder-white/50 outline-none transition focus:border-white/50 focus:bg-white/30"
           />
@@ -35,7 +35,7 @@ export default function SignUpForm() {
           <label className="text-xs font-medium text-white/90">Last Name</label>
           <input
             type="text"
-            placeholder="Doe"
+            placeholder="rice"
             {...register('lastName')}
             className="rounded-lg border border-white/30 bg-white/20 px-3 py-2.5 text-sm text-white placeholder-white/50 outline-none transition focus:border-white/50 focus:bg-white/30"
           />
@@ -48,7 +48,7 @@ export default function SignUpForm() {
         <label className="text-xs font-medium text-white/90">Email address</label>
         <input
           type="email"
-          placeholder="jane@example.com"
+          placeholder="stephane@example.com"
           {...register('email')}
           className="rounded-lg border border-white/30 bg-white/20 px-3 py-2.5 text-sm text-white placeholder-white/50 outline-none transition focus:border-white/50 focus:bg-white/30"
         />
@@ -90,13 +90,19 @@ export default function SignUpForm() {
         </a>
       </div>
 
-      {/* Submit Button */}
+      {/* Submit Button */}      {/* Submit Button */}      
       <button
         type="submit"
-        className="mt-2 rounded-full bg-cocoa px-6 py-3 text-sm font-semibold text-seashell transition hover:bg-cocoa/90"
+        className="mt-2 rounded-full bg-[#DFA100] px-6 py-3 text-sm font-semibold text-cocoa transition hover:bg-[#c99000]"
       >
         Create Account
       </button>
+
+      <div className="mt-4 text-center text-xs text-white/70">
+        Already have an account? <a href="/signin" className="font-medium text-white hover:underline">Sign in</a>
+        <span className="mx-2">or</span>
+        Don't have an account? <a href="/signup" className="font-medium text-white hover:underline">Sign up</a>
+      </div>
 
       {/* Social Logins */}
       <div className="mt-2 flex flex-col gap-2">
