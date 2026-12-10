@@ -1,4 +1,3 @@
-// src/pages/SignIn.tsx
 import AuthLayout from '../layouts/AuthLayout';
 import SignInForm from '../features/auth/components/SignInForm';
 
