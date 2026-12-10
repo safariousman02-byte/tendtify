@@ -1,6 +1,10 @@
 // src/pages/Dashboard.tsx
 import AppLayout from '../layouts/AppLayout';
 import ShowcaseHero from '../sections/home/ShowcaseHero';
+import PromoTiles from '../sections/home/PromoTiles';
+import Categories from '../sections/home/Categories';
+import NewArrivals from '../sections/home/NewArrivals'; // <-- NEW
+import Trending from '../sections/home/Trending'; // <-- NEW
 import { useAuth } from '../features/auth/context';
 
 export default function Dashboard() {
@@ -10,7 +14,6 @@ export default function Dashboard() {
     <AppLayout>
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         
-        {/* Welcome Header */}
         <div className="mb-8 flex items-end justify-between">
           <div>
             <h1 className="font-serif text-3xl text-cocoa sm:text-4xl">
@@ -22,15 +25,13 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Showcase Hero */}
         <ShowcaseHero />
-
-        {/* Placeholder for the next sections */}
-        <div className="mt-12 rounded-3xl border border-white/40 bg-white/30 p-8 text-center backdrop-blur-md">
-          <p className="text-cocoa/60">
-            Promo Tiles, Categories, and Product sections will go here next.
-          </p>
-        </div>
+        <PromoTiles />
+        <Categories />
+        
+        {/* NEW SECTIONS */}
+        <NewArrivals />
+        <Trending />
 
       </div>
     </AppLayout>
