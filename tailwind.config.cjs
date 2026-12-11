@@ -1,33 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
   theme: {
-    extend: {      colors: {
-        vermilion: '#A65400',
-        peach: '#DFA100',
-        seashell: '#F5E6A8',
-        cocoa: '#3E1E00',
-        lilac: '#DFA100', 
+    extend: {
+      colors: {
+        // The new soft palette
+        cocoa: '#3A2318',      // Deep warm brown for text/buttons
+        seashell: '#FFF9F3',   // Very soft cream for backgrounds
+        peach: '#FFD4B8',      // Soft peach for gradients/tags
+        vermilion: '#E06A4E',  // Warm terracotta for accents/prices
+        lilac: '#F8E7E5',      // Soft blush pink for backgrounds
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        serif: ['"Cormorant Garamond"', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
-        "lux-gradient":
-          "linear-gradient(120deg, #000B3A 0%, #6061B6 25%, #B8A0D6 50%, #FDF8E3 75%, #000B3A 100%)",
-      },
-      keyframes: {
-        "gradient-pan": {
-          "0%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-          "100%": { backgroundPosition: "0% 50%" },
-        },
-      },
-      animation: {
-        "gradient-pan": "gradient-pan 15s ease-in-out infinite",
+        // A soft gradient for the main background
+        'lux-gradient': 'linear-gradient(135deg, #FFF9F3 0%, #F8E7E5 50%, #FFD4B8 100%)',
       },
     },
   },
   plugins: [],
-};
+}

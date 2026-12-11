@@ -3,17 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
   body {
-    @apply bg-seashell text-cocoa font-sans antialiased;
-  }
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-serif;
+    @apply font-sans antialiased text-cocoa bg-seashell;
   }
 }
 
