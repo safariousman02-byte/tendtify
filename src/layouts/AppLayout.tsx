@@ -3,7 +3,6 @@ import { type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, ShoppingBag, Heart, LogOut } from 'lucide-react';
 import { useAuth } from '../features/auth/context';
-import Logo from '../components/Logo';
 import AppFooter from '../sections/home/AppFooter';
 
 export default function AppLayout({ children }: { children: ReactNode }) {

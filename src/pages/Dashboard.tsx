@@ -9,10 +9,10 @@ import Banners from '../sections/home/Banners';
 import TrustStrip from '../sections/home/TrustStrip'; // <-- NEW
 import BrandRow from '../sections/home/BrandRow'; // <-- NEW
 import HomeNewsletter from '../sections/home/HomeNewsletter'; // <-- NEW
-import { useAuth } from '../features/auth/context';
+
 
 export default function Dashboard() {
-  const { user } = useAuth();
+  
 
   return (
     <AppLayout>

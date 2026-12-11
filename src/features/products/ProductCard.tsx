@@ -1,4 +1,4 @@
-// src/features/products/ProductCard.tsx
+
 import { Link } from 'react-router-dom';
 import { Heart, Plus } from 'lucide-react';
 import type { Product } from './api';
@@ -10,7 +10,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, showAddButton = false, showRating = false }: ProductCardProps) {
-  const rating = Math.round(product.rating * 10) / 10;
+ 
 
   return (
     <Link

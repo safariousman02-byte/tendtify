@@ -9,7 +9,6 @@ export default function Trending() {
   return (
     <ProductGrid
       title="Trending Now"
-      subtitle="The most loved pieces this week."
       products={data}
       loading={loading}
       error={error}

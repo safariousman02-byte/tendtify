@@ -4,7 +4,6 @@ import SignIn from './pages/SignIn';
 import SignUp from './pages/SignUp';
 import Dashboard from './pages/Dashboard';
 import Contact from './pages/Contact';
-import ProtectedRoute from './routes/ProtectedRoute';
 
 export default function App() {
   return (

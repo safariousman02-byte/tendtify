@@ -9,7 +9,6 @@ export default function NewArrivals() {
   return (
     <ProductGrid
       title="New Arrivals"
-      subtitle="Fresh drops added to the collection."
       products={data}
       loading={loading}
       error={error}
