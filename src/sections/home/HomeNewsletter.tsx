@@ -12,43 +12,44 @@ export default function HomeNewsletter() {
   };
 
   return (
-    <section className="mt-20">
-      <div className="relative overflow-hidden rounded-[2.5rem] border border-white/50 bg-white/30 p-8 shadow-lg backdrop-blur-xl sm:p-12 md:p-16">
+    <section className="mt-16 mb-8">
+      <div className="relative flex flex-col items-center justify-between gap-6 overflow-hidden rounded-[2rem] border border-white/60 bg-white/40 p-8 shadow-sm backdrop-blur-xl md:flex-row md:p-10">
         
-        {/* Subtle gradient blob */}
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-peach/20 blur-3xl" />
-        <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-vermilion/10 blur-3xl" />
-
-        <div className="relative z-10 mx-auto max-w-xl text-center">
-          <h2 className="font-serif text-3xl text-cocoa sm:text-4xl">
-            Join the inner circle.
+        {/* Left Side: Text */}
+        <div className="text-center md:text-left">
+          <h2 className="font-serif text-2xl text-[#3A2318] sm:text-3xl">
+            Join the World of Tendtify
           </h2>
-          <p className="mt-3 text-sm text-cocoa/60">
-            Subscribe for early access to new drops, exclusive sales, and styling tips.
+          <p className="mt-2 text-sm text-[#3A2318]/70">
+            Subscribe for early access, private collections, and style curation.
           </p>
+        </div>
 
+        {/* Right Side: Form */}
+        <div className="w-full md:w-auto shrink-0">
           {submitted ? (
-            <div className="mt-8 rounded-full bg-cocoa/5 py-3 text-sm font-medium text-cocoa">
-              Thanks for subscribing! Check your inbox. ✨
+            <div className="rounded-full bg-[#3A2318]/5 px-6 py-3 text-sm font-medium text-[#3A2318]">
+              Thanks for subscribing! ✨
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <form onSubmit={handleSubmit} className="relative flex w-full items-center md:w-[350px]">
               <input
                 type="email"
-                placeholder="Enter your email"
+                placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-full border border-white/60 bg-white/60 px-6 py-3.5 text-sm text-cocoa placeholder-cocoa/50 outline-none transition focus:bg-white"
+                className="w-full rounded-full border border-white/50 bg-white/60 py-2.5 pl-6 pr-32 text-sm text-[#3A2318] placeholder-[#3A2318]/50 shadow-inner outline-none transition focus:bg-white/90"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-cocoa px-8 py-3.5 text-sm font-medium text-seashell transition hover:bg-cocoa/90"
+                className="absolute right-1 top-1 bottom-1 rounded-full bg-[#E06A4E] px-6 text-xs font-semibold text-white transition hover:bg-[#c95a40]"
               >
                 Subscribe
               </button>
             </form>
           )}
         </div>
+        
       </div>
     </section>
   );

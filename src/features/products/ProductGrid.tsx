@@ -4,53 +4,58 @@ import ProductCard from './ProductCard';
 
 interface ProductGridProps {
   title: string;
-  subtitle: string;
   products: Product[] | null;
   loading: boolean;
   error: string | null;
   retry: () => void;
+  showAddButton?: boolean;
+  showRating?: boolean;
 }
 
-export default function ProductGrid({ title, subtitle, products, loading, error, retry }: ProductGridProps) {
+export default function ProductGrid({ title, products, loading, error, retry, showAddButton, showRating }: ProductGridProps) {
   return (
-    <section className="mt-16">
-      <div className="mb-6 flex items-end justify-between">
-        <div>
-          <h2 className="font-serif text-2xl text-cocoa sm:text-3xl">{title}</h2>
-          <p className="mt-1 text-sm text-cocoa/60">{subtitle}</p>
-        </div>
-        <button className="text-sm font-medium text-cocoa hover:underline underline-offset-4">
+    <div className="flex w-full flex-col">
+      {/* Header */}
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="font-serif text-xl text-[#3A2318] sm:text-2xl">{title}</h2>
+        <button className="text-xs font-medium text-[#3A2318]/60 underline-offset-4 hover:text-[#3A2318] hover:underline">
           View all
         </button>
       </div>
 
       {/* Loading */}
       {loading && (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="aspect-[3/4] animate-pulse rounded-[1.5rem] bg-cocoa/10" />
+        <div className="flex gap-3 overflow-x-auto pb-4 hide-scrollbar">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="aspect-[3/4] w-[140px] shrink-0 animate-pulse rounded-[1.2rem] bg-[#3A2318]/10 sm:w-full" />
           ))}
         </div>
       )}
 
       {/* Error */}
       {error && (
-        <div className="rounded-2xl border border-vermilion/20 bg-vermilion/5 p-6 text-center">
+        <div className="rounded-2xl border border-vermilion/20 bg-vermilion/5 p-4 text-center">
           <p className="text-sm text-vermilion">Couldn't load products.</p>
-          <button onClick={retry} className="mt-3 rounded-full bg-vermilion px-5 py-2 text-sm font-medium text-white">
+          <button onClick={retry} className="mt-2 rounded-full bg-vermilion px-4 py-1.5 text-xs font-medium text-white">
             Retry
           </button>
         </div>
       )}
 
-      {/* Grid */}
+      {/* Grid (Horizontal scroll on mobile, 4 cols on desktop) */}
       {products && !loading && !error && (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="flex gap-3 overflow-x-auto pb-4 hide-scrollbar snap-x md:grid md:grid-cols-4 md:overflow-visible md:pb-0">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <div key={product.id} className="w-[140px] shrink-0 snap-start sm:w-[160px] md:w-auto">
+              <ProductCard 
+                product={product} 
+                showAddButton={showAddButton} 
+                showRating={showRating} 
+              />
+            </div>
           ))}
         </div>
       )}
-    </section>
+    </div>
   );
 }
