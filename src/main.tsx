@@ -17,4 +17,4 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   </React.StrictMode>
 );
 
-console.log(supabase)
+console.log(user.role)

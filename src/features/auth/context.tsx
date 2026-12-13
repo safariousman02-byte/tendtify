@@ -1,12 +1,13 @@
 // src/features/auth/context.tsx
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { supabase } from '../../lib/supabaseClient';
 import type { AuthUser } from '../../types/auth';
+import { signOut as apiSignOut } from './api';
 
 interface AuthContextType {
   user: AuthUser | null;
-  token: string | null;
-  login: (user: AuthUser, token: string) => void;
-  logout: () => void;
+  loading: boolean;
+  logout: () => Promise<void>;
   isAuthenticated: boolean;
 }
 
@@ -14,42 +15,68 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [token, setToken] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  // Load user from localStorage on first load (so login survives page refresh)
-  useEffect(() => {
-    const storedUser = localStorage.getItem('tendify_user');
-    const storedToken = localStorage.getItem('tendify_token');
-    if (storedUser && storedToken) {
-      setUser(JSON.parse(storedUser));
-      setToken(storedToken);
+  // Helper function to fetch the profile from the database
+  const fetchProfile = async (userId: string, email: string) => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', userId)
+      .single();
+
+    if (error || !data) {
+      console.error('Error fetching profile:', error);
+      return null;
     }
-  }, []);
 
-  const login = (newUser: AuthUser, newToken: string) => {
-    setUser(newUser);
-    setToken(newToken);
-    localStorage.setItem('tendify_user', JSON.stringify(newUser));
-    localStorage.setItem('tendify_token', newToken);
+    return {
+      id: userId,
+      email: email,
+      firstName: data.first_name,
+      lastName: data.last_name,
+      role: data.role as any, // Cast to our UserRole type
+    };
   };
 
-  const logout = () => {
+  useEffect(() => {
+    // 1. Check current session
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      if (session?.user) {
+        const profile = await fetchProfile(session.user.id, session.user.email || '');
+        setUser(profile);
+      }
+      setLoading(false);
+    });
+
+    // 2. Listen for auth changes
+    const { data: authListener } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      if (session?.user) {
+        const profile = await fetchProfile(session.user.id, session.user.email || '');
+        setUser(profile);
+      } else {
+        setUser(null);
+      }
+      setLoading(false);
+    });
+
+    return () => {
+      authListener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const logout = async () => {
+    await apiSignOut();
     setUser(null);
-    setToken(null);
-    localStorage.removeItem('tendify_user');
-    localStorage.removeItem('tendify_token');
   };
 
   return (
-    <AuthContext.Provider
-      value={{ user, token, login, logout, isAuthenticated: !!token }}
-    >
+    <AuthContext.Provider value={{ user, loading, logout, isAuthenticated: !!user }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
-// Custom hook so components don't have to import useContext every time
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) throw new Error('useAuth must be used within an AuthProvider');

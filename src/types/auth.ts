@@ -1,14 +1,12 @@
-// src/types/auth.ts
 
-// User object returned by DummyJSON auth API
+export type UserRole = 'customer' | 'admin' | 'super_admin';
+
 export interface AuthUser {
-  id: number;
-  username: string;
+  id: string;
   email: string;
-  firstName: string;
-  lastName: string;
-  gender: string;
-  image: string;
+  firstName?: string;
+  lastName?: string;
+  role: UserRole;
 }
 
 // Login request payload
